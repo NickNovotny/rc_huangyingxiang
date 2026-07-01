@@ -1,0 +1,42 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/notification?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+notification:
+  # Worker thread pool size for consuming tasks from queue
+  worker:
+    pool-size: 4
+  # Retry configuration
+  retry:
+    max-attempts: 5
+    # Scan interval for retry (seconds)
+    retry-scan-interval: 30
+  # Default HTTP client config
+  http:
+    connect-timeout-ms: 3000
+    read-timeout-ms: 5000
+  # Per-business-type HTTP client config
+  clients:
+    ad:
+      connect-timeout-ms: 2000
+      read-timeout-ms: 3000
+    crm:
+      connect-timeout-ms: 3000
+      read-timeout-ms: 5000
+    inventory:
+      connect-timeout-ms: 1000
+      read-timeout-ms: 2000
